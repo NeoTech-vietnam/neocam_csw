@@ -44,4 +44,5 @@ These copies describe the module releases selected by this integration manifest.
    LocalTime
    NeoContracts
    Rte
+   WifiStack_SRS
    WifiStack

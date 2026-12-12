@@ -283,7 +283,7 @@ be marked PASS from startup, the build or the host suite alone:
    outstanding-resource trend; capture throughput/FPS separately, without promising
    a target rate from the host tests.
 
-Example two-terminal checks after joining XIAO-Camera:
+Example two-terminal checks after joining the camera's XIAO-Camera-XXXX network:
 
 .. code:: sh
 

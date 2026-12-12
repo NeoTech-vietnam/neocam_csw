@@ -6,3 +6,4 @@ Operations
 
    runtime
    self-hosted-flashing
+   wifi-credentials
