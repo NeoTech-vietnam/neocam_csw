@@ -44,6 +44,9 @@ The receiver calls ``esp-idf.yml@v1.3.1`` in module mode. Normal baseline integr
 and the separate manual flash/monitor workflows keep their existing selections.
 Feature artifacts are not eligible for the main-only flash workflow.
 
+
+.. _module-integration-restrictions:
+
 Restrictions
 ------------
 
@@ -54,9 +57,11 @@ Restrictions
   repository in ``packages.yml`` must match the source repository.
 - The YAML supports up to eight distinct reference projects. All are checked
   before any dispatch; builds are started before their results are followed.
-- Newer module pushes cancel older waiting module runs. New project runs cancel
-  older module integrations for the same project branch/package. Cancellation
-  does not cancel unrelated packages or normal baseline builds.
+- Each module commit gets its own reference build. Only a repeated dispatch of
+  the same commit to the same project branch cancels the older run, so a push to
+  another branch of the module cannot cancel it (see
+  :ref:`wi-ci-module-concurrency`). Cancellation does not cancel unrelated
+  packages or normal baseline builds.
 
 These are rules for this automation. An Actions-write credential is scoped to
 repositories, not individual workflow branches; it does not stop an administrator
