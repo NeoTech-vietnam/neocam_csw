@@ -18,7 +18,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: module-integration-${{ github.ref }}-${{ inputs.package }}
+  # One group per module commit, so a dispatch from another branch of the same module
+  # (for example its main) cannot cancel an in-flight build on this target branch.
+  group: module-integration-${{ github.ref }}-${{ inputs.package }}-${{ inputs.package_ref }}
   cancel-in-progress: true
 jobs:
   integration:
