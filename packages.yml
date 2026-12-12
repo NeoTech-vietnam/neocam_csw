@@ -45,5 +45,5 @@ packages:
     dest: Rte
   WifiStack:
     repo: https://github.com/NeoTech-vietnam/WifiStack.git
-    ref: b56fc1f2998929bc5279ac79f0c2cc3d5ec8bc62
+    ref: b9f6c12dee8f7797599656e8e475d24b48d533f9
     dest: WifiStack
