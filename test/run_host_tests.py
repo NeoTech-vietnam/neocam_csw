@@ -36,15 +36,17 @@ CASES = {
     "cam_pipe_backend": ["CamPipe/CamPipe_EspIdf.c", "Conf/EbOs/OsShell/EbOs_Cfg.c"],
     "wifi_config": ["WifiStack/WifiMgr/WifiMgr_Config.c",
                     "Conf/WifiStack/WifiMgr_Cfg.c"],
+    "wifi_credentials": ["WifiStack/WifiMgr/WifiMgr_Credentials.c",
+                         "WifiStack/WifiMgr/WifiMgr_Config.c", "Conf/WifiStack/WifiMgr_Cfg.c"],
     "wifi_manager": ["WifiStack/WifiMgr/WifiMgr.c", "WifiStack/WifiMgr/WifiMgr_Config.c",
-                     "Conf/WifiStack/WifiMgr_Cfg.c"],
+                     "WifiStack/WifiMgr/WifiMgr_Credentials.c", "Conf/WifiStack/WifiMgr_Cfg.c"],
     "http_srv": ["HttpSrv/HttpSrv.c", "Conf/HttpSrv/HttpSrv_Cfg.c", "HttpSrv/HttpSrv_EspIdf.c"],
     "application": ["Rte/Rte.c", "CamApp/ASW/CamHmi/CamHmi.c",
                     "CamApp/ASW/CamDiag/CamDiag.c", "CamApp/DE/CamDev/CamDev.c",
                     "CamApp/ASV/CamSupv/CamSupv.c", "GConf/CameraProfiles/Neo_Profiles.c"],
 }
 TEST_OWNERS = {"boot_ctrl": "BootCtrl", "nvs": "BootCtrl", "wifi_config": "WifiStack",
-               "wifi_manager": "WifiStack", "http_srv": "HttpSrv", "cam_pipe_backend": "CamPipe",
+               "wifi_credentials": "WifiStack", "wifi_manager": "WifiStack", "http_srv": "HttpSrv", "cam_pipe_backend": "CamPipe",
                "ebos": "EbOs", "os_tasks": "EbOs"}
 BSW_FOLDERS = ("CUCEL", "NeoContracts", "BootCtrl", "BswLib", "EbOs", "LocalTime",
                "CamIo", "CamPipe", "WifiStack", "HttpSrv")
@@ -140,7 +142,7 @@ def main():
         print(f"PASS {name}", flush=True)
         completed.append(name)
     if not args.case:
-        for name in ("performance", "benchmark_camera", "workspace", "hardware_flash", "module_ci", "dev"):
+        for name in ("performance", "benchmark_camera", "workspace", "hardware_flash", "module_ci", "dev", "provision_wifi"):
             subprocess.run([sys.executable, str(ROOT / f"test/test_{name}.py")], check=True)
             print(f"PASS {name} tooling", flush=True)
             completed.append(name)

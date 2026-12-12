@@ -160,6 +160,14 @@ The Git fetch tool retries `Could not resolve proxy` once using command-scoped
 `git -c http.proxy=`. Saved Git settings remain unchanged. Authentication errors
 and missing revisions still require correcting access or the selected ref.
 
+## Wi-Fi credentials
+
+No hotspot name or passphrase is compiled into the firmware. Each camera uses
+its own `XIAO-Camera-XXXX` network. Development builds create a random
+passphrase on first boot and print it in the serial monitor; release builds
+require factory-provisioned credentials. See
+[docs/operations/wifi-credentials.rst](docs/operations/wifi-credentials.rst).
+
 ## Documentation
 
 Browse the [published NeoCam documentation](https://neotech-vietnam.github.io/neocam_csw/) and the [module documentation catalog](https://neotech-vietnam.github.io/neocam_csw/specifications/index.html).

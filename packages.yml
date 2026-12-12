@@ -17,7 +17,7 @@ packages:
     dest: CamIo
   CamPipe:
     repo: https://github.com/NeoTech-vietnam/CamPipe.git
-    ref: 844ae6554c6199830445fc59a8a2fd90562cabfb
+    ref: cb0873b10db372282fc31bdb6bd41cb3fdc2f745
     dest: CamPipe
   CUCEL:
     repo: https://github.com/NeoTech-vietnam/CUCEL.git
@@ -45,5 +45,5 @@ packages:
     dest: Rte
   WifiStack:
     repo: https://github.com/NeoTech-vietnam/WifiStack.git
-    ref: wifistack/1.0.0@neotech/prototype
+    ref: 48caa79c890d483ad1f127f3e05f28e61951b816
     dest: WifiStack

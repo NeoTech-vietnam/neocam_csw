@@ -212,7 +212,7 @@ does not establish successful settling or hardware qualification.
 Receiver benchmark and acceptance
 ---------------------------------
 
-On a host connected to XIAO-Camera, install Pillow into the host's Python environment
+On a host connected to the camera's XIAO-Camera-XXXX network, install Pillow into the host's Python environment
 for full JPEG decoding. The receiver bounds multipart headers, JPEG size and sample
 storage. It polls metrics concurrently and writes JSON even when the run fails.
 
