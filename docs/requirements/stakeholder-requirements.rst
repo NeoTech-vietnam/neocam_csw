@@ -37,6 +37,12 @@ Stakeholder Requirements of NeoCam
      - Initial version. Adopts features ``CAM-F01`` to ``CAM-F08`` and the
        standalone recording requirement from the NeoLab concept documents and
        records what the current firmware covers.
+   * - 2026-12-20
+     - 1.1
+     - Product owner decisions: intended users, English as documentation
+       language, Wi-Fi preview first, latest stable ESP-IDF. Adds
+       ``STK_NeoCam_00015`` (Internet access while viewing) and
+       ``STK_NeoCam_C12``.
 
 1 Purpose and scope
 -------------------
@@ -46,11 +52,13 @@ it. Every system requirement, software requirement and specification item in
 the NeoCam repositories is expected to trace back to an entry here.
 
 The needs were first written down in the NeoLab concept documents listed in
-:ref:`stk-neocam-sources`. Those documents are written in Vietnamese and remain
-the origin. This page is the reviewed English baseline that firmware
-requirements trace to. It adopts the source content and adds nothing to it:
-where this page and the source disagree, the source wording decides until this
-page is approved, and a change to either one must be carried into the other.
+:ref:`stk-neocam-sources`. Those documents are written in Vietnamese and are
+the origin of the content. Project documentation is in English
+(``STK_NeoCam_C12``), so this page is the baseline that firmware requirements
+trace to. It adopts the source content and adds only decisions of the product
+owner, each marked with its date. Where such a decision differs from the
+source, this page decides and the source is to be updated
+(``STK_NeoCam_OP09``).
 
 Hardware, power and mechanical needs are listed so that the product picture is
 complete. Their design is kept in NeoLab, not in this repository.
@@ -80,10 +88,13 @@ FlowState stabilization, complete FreeFrame or stereo sound.
 The current priority is **low cost and proving each function on the existing
 board** before a custom PCB, battery and enclosure are made.
 
-The source documents say what the product is and what it must do. They do not
-yet name the intended user group, the problem that user has today, or the
-reason to choose NeoCam over an existing camera. This is open point
-``STK_NeoCam_OP01``.
+**Intended users** (product owner, 2026-12-20): the first user is the product
+owner. NeoCam is to be used first the way an Insta360 GO camera is used, and
+its first users are the kind of user that camera addresses.
+
+Neither the source documents nor this decision state the problem that user
+has today or the reason to choose NeoCam over an existing camera. This is
+open point ``STK_NeoCam_OP01``.
 
 3 Stakeholders
 --------------
@@ -99,10 +110,11 @@ below were derived for this document and need confirmation.
      - Interest
    * - Product owner
      - Defines the product, its priorities and its price. Origin of all needs
-       recorded in the source documents.
+       recorded in the source documents. Also the first end user.
    * - End user
-     - Operates the camera: takes photos, records, views and retrieves the
-       results, charges and mounts the module.
+     - A user of the kind the Insta360 GO addresses. Operates the camera:
+       takes photos, records, views and retrieves the results, charges and
+       mounts the module.
    * - NeoFilos system
      - The other Neo modules and the clock display that send requests to
        NeoCam or use its images.
@@ -234,12 +246,21 @@ first). No requirement in this table is verified on hardware.
        verified recording path.
      - Proposed
      - D5
+   * - ``STK_NeoCam_00015``
+     - Owner, 2026-12-20
+     - **Internet access while viewing.** While the user watches the live
+       picture on a phone, the phone shall keep its Internet access. Wi-Fi
+       stays the channel for pictures.
+     - Agreed
+     - Not planned yet
 
 Stage names come from the source: ``P0`` to ``P6`` are the prototype stages
 of the development plan, ``D0`` to ``D9`` the stages of the later firmware
 plan. Pre-recording, HDR, audio processing, voice control, low-resolution
 slow motion and basic stabilization are *Experimental* in the source and are
-not requirements until each has a feasibility report.
+not requirements until each has a feasibility report. The stage order of the
+source is changed by the decision in section 6.1 that Wi-Fi preview comes
+first.
 
 5 Constraints and product decisions
 -----------------------------------
@@ -256,7 +277,8 @@ not requirements until each has a feasibility report.
        card.
    * - ``STK_NeoCam_C02``
      - ESP-IDF is the framework from the first prototype, with the
-       ``espressif/esp32-camera`` component for the sensor.
+       ``espressif/esp32-camera`` component for the sensor. The latest stable
+       ESP-IDF release is used (product owner, 2026-12-20).
    * - ``STK_NeoCam_C03``
      - Firmware keeps the ApplicationLayer, RTE and BSW structure with ESP-IDF
        behind project interfaces. The AUTOSAR reference is structural and
@@ -287,6 +309,9 @@ not requirements until each has a feasibility report.
      - Out of scope for the first version: USB webcam use, motion detection
        with alarm, running large AI models on the kit and post-processing on a
        host. They remain extension ideas.
+   * - ``STK_NeoCam_C12``
+     - Project documentation is written in English (product owner,
+       2026-12-20).
 
 .. _stk-neocam-coverage:
 
@@ -368,6 +393,12 @@ capture and long runs have not been measured on a board.
      - Not started
      - None.
      - All modes and stored settings.
+   * - ``STK_NeoCam_00015``
+     - Not met
+     - None. The phone must join the camera's SoftAP, which has no route to
+       the Internet.
+     - A network mode that leaves the phone on a network with Internet access
+       (``STK_NeoCam_OP06``).
 
 In the terms of the source, the firmware has reached the bench prototype:
 photo and live view over Wi-Fi from USB power (stage P1), without the P1
@@ -376,31 +407,41 @@ measurements.
 6.1 Differences between the firmware and the source decisions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Each row needs a decision: change the firmware, or update the source and this
-page.
+Decisions are those of the product owner on 2026-12-20. An open row still
+needs one: change the firmware, or update the source and this page.
 
-.. list-table:: Differences to resolve
+.. list-table:: Differences and decisions
    :header-rows: 1
-   :widths: 22 39 39
+   :widths: 14 26 24 36
 
    * - Topic
      - Source
      - Firmware
+     - Decision
    * - Order of work
      - The firmware plan puts recording to microSD over USB first (D3, D4)
        and Wi-Fi preview later (D6).
      - Wi-Fi preview and photo were built first, as in the earlier
        development plan (P1). Recording is not started.
+     - **Decided:** Wi-Fi preview comes first. The firmware order stands and
+       the source plan is to be updated.
+   * - Pinned versions
+     - ESP-IDF 5.5.6, esp32-camera 2.1.9, esp_muxer 1.2.4.
+     - ESP-IDF 6.0.1, esp32-camera 2.1.7, esp_jpeg 1.3.1.
+     - **Decided:** the latest stable ESP-IDF is used
+       (``STK_NeoCam_C02``). On 2026-12-20 that is v6.1.1, so the firmware
+       is one minor release behind and an update is due.
    * - Wi-Fi role
      - NeoCam joins an existing network as a station. The source also notes
        that Wi-Fi and Mesh coexistence is described for station mode.
      - NeoCam opens its own SoftAP.
+     - **Partly decided:** Wi-Fi stays, and the phone must keep its Internet
+       access (``STK_NeoCam_00015``). The SoftAP alone does not meet this.
+       The network mode is open (``STK_NeoCam_OP06``).
    * - Control channel
      - A USB console is the first control and diagnostic channel.
      - Control is over HTTP; the serial console carries logs only.
-   * - Pinned versions
-     - ESP-IDF 5.5.6, esp32-camera 2.1.9, esp_muxer 1.2.4.
-     - ESP-IDF 6.0.1, esp32-camera 2.1.7, esp_jpeg 1.3.1.
+     - Open (``STK_NeoCam_OP06``).
 
 7 Traceability
 --------------
@@ -455,9 +496,9 @@ single one.
    * - ID
      - Open point
    * - ``STK_NeoCam_OP01``
-     - Name the intended user group, the problem they have today and the
-       reason to choose NeoCam over an existing camera. See
-       :ref:`stk-neocam-context`.
+     - State the problem the intended user has today and the reason to
+       choose NeoCam over an existing camera. The user group itself was
+       decided on 2026-12-20. See :ref:`stk-neocam-context`.
    * - ``STK_NeoCam_OP02``
      - Set a price target for one NeoCam and define the scope of the earlier
        budget (``STK_NeoCam_C06``).
@@ -472,13 +513,17 @@ single one.
      - Confirm or change the *Proposed* requirements ``STK_NeoCam_00013`` and
        ``STK_NeoCam_00014``.
    * - ``STK_NeoCam_OP06``
-     - Resolve the four differences in section 6.1.
+     - Resolve the two open rows in section 6.1: choose the Wi-Fi network
+       mode that meets ``STK_NeoCam_00015``, and decide the control channel.
    * - ``STK_NeoCam_OP07``
      - Write the system requirements (SYS.2) against these IDs and add the
        stakeholder reference to each module requirements document.
    * - ``STK_NeoCam_OP08``
      - Define the operating temperature range and decide on water protection
        (``STK_NeoCam_C08``).
+   * - ``STK_NeoCam_OP09``
+     - Carry the decisions of 2026-12-20 back into the NeoLab source
+       documents.
 
 .. _stk-neocam-sources:
 
