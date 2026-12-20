@@ -16,9 +16,9 @@ Specification of Rte
    * - Status
      - Reference for the selected NeoCam release
    * - Selected ref
-     - Commit ``194940d`` (external network change, after ``rte/1.0.0@neotech/prototype``)
+     - Commit ``239a6e5`` (external network change, after ``rte/1.0.0@neotech/prototype``)
    * - Source commit
-     - `194940dc884dffbf9b0f578669a60792a5ea0ff9 <https://github.com/NeoTech-vietnam/Rte/tree/194940dc884dffbf9b0f578669a60792a5ea0ff9>`__
+     - `239a6e577d6f23acb273ccd0cf63031812740f65 <https://github.com/NeoTech-vietnam/Rte/tree/239a6e577d6f23acb273ccd0cf63031812740f65>`__
 
 .. list-table:: Document change history
    :header-rows: 1
@@ -31,7 +31,7 @@ Specification of Rte
      - Initial specification of the manifest-selected implementation.
    * - 2026-12-20
      - 1.1
-     - External network wiring (``NEOCAM-SWS-Rte-003``), allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006`` and ``-00007`` in ``NEOCAM-SRS-ExternalNetwork``. Three new HTTP ports, three new supervisor ports and three services toward the Wi-Fi stack. Each new or changed function, type and setting carries a ``TRACE[...]`` comment with its requirement IDs, and each test case has an ID.
+     - External network wiring (``NEOCAM-SWS-Rte-003``), allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007`` and ``-00010`` in ``NEOCAM-SRS-ExternalNetwork``. Three new HTTP ports, three new supervisor ports and three services toward the Wi-Fi stack. Each new or changed function, type and setting carries a ``TRACE[...]`` comment with its requirement IDs, and each test case has an ID.
 
 .. contents:: Contents
    :local:
@@ -94,7 +94,7 @@ Rte is the hand-written runtime wiring for NeoCam. It connects HTTP, application
 
 **Source files**
 
-`Rte.h <https://github.com/NeoTech-vietnam/Rte/blob/194940dc884dffbf9b0f578669a60792a5ea0ff9/Rte.h>`__, `Rte.c <https://github.com/NeoTech-vietnam/Rte/blob/194940dc884dffbf9b0f578669a60792a5ea0ff9/Rte.c>`__, `module.cmake <https://github.com/NeoTech-vietnam/Rte/blob/194940dc884dffbf9b0f578669a60792a5ea0ff9/module.cmake>`__.
+`Rte.h <https://github.com/NeoTech-vietnam/Rte/blob/239a6e577d6f23acb273ccd0cf63031812740f65/Rte.h>`__, `Rte.c <https://github.com/NeoTech-vietnam/Rte/blob/239a6e577d6f23acb273ccd0cf63031812740f65/Rte.c>`__, `module.cmake <https://github.com/NeoTech-vietnam/Rte/blob/239a6e577d6f23acb273ccd0cf63031812740f65/module.cmake>`__.
 
 6 Requirements traceability
 ---------------------------
@@ -113,10 +113,10 @@ Rte is the hand-written runtime wiring for NeoCam. It connects HTTP, application
    * - ``NEOCAM-SWS-Rte-002``
      - Forward service status and serialize diagnostics through a dedicated lock.
      - :ref:`Provider forwarding and diagnostic access <sws-rte-forwarding>`
-     - ``application`` host case in ``test/test_application.c``. and `Rte.c <https://github.com/NeoTech-vietnam/Rte/blob/194940dc884dffbf9b0f578669a60792a5ea0ff9/Rte.c>`__
+     - ``application`` host case in ``test/test_application.c``. and `Rte.c <https://github.com/NeoTech-vietnam/Rte/blob/239a6e577d6f23acb273ccd0cf63031812740f65/Rte.c>`__
 
    * - ``NEOCAM-SWS-Rte-003``
-     - Route external network requests from the HTTP ports to the supervisor, and from the supervisor to the Wi-Fi stack, converting between the shared network types and the Wi-Fi stack types and leaving no passphrase on the stack. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007``.
+     - Route external network requests from the HTTP ports to the supervisor, and from the supervisor to the Wi-Fi stack, converting between the shared network types and the Wi-Fi stack types and leaving no passphrase on the stack. A failure of the Wi-Fi stack is returned unchanged. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007``, ``-00010``.
      - :ref:`External network forwarding <sws-rte-network>`
      - ``application`` host case in ``test/test_application.c`` of neocam_csw, cases ``TC_NeoCam_NET_001`` and ``-005`` to ``-010``.
 

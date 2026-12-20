@@ -16,9 +16,9 @@ Specification of NeoContracts
    * - Status
      - Reference for the selected NeoCam release
    * - Selected ref
-     - Commit ``3ed490b`` (external network change, after ``neocontracts/1.0.0@neotech/prototype``)
+     - Commit ``a582e3a`` (external network change, after ``neocontracts/1.0.0@neotech/prototype``)
    * - Source commit
-     - `3ed490b4e6498717a5dd16bc95966ec5167eb83a <https://github.com/NeoTech-vietnam/NeoContracts/tree/3ed490b4e6498717a5dd16bc95966ec5167eb83a>`__
+     - `a582e3a23090774ec78e04625a620be016b3bd0c <https://github.com/NeoTech-vietnam/NeoContracts/tree/a582e3a23090774ec78e04625a620be016b3bd0c>`__
 
 .. list-table:: Document change history
    :header-rows: 1
@@ -31,7 +31,7 @@ Specification of NeoContracts
      - Initial specification of the manifest-selected implementation.
    * - 2026-12-20
      - 1.1
-     - External network contract (``NEOCAM-SWS-NeoContracts-003``): ``Neo_NetworkTypes.h`` and the ports ``network``, ``join_network`` and ``forget_network`` in ``Neo_HttpPortsType``. Allocated from ``SRS_NeoCam_00005`` and ``-00007`` in ``NEOCAM-SRS-ExternalNetwork``. Each new type, setting and port carries a ``TRACE[...]`` comment with its requirement IDs.
+     - External network contract (``NEOCAM-SWS-NeoContracts-003``): ``Neo_NetworkTypes.h`` and the ports ``network``, ``join_network`` and ``forget_network`` in ``Neo_HttpPortsType``. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006`` and ``-00007`` in ``NEOCAM-SRS-ExternalNetwork``. Each new type, setting and port carries a ``TRACE[...]`` comment with its requirement IDs.
 
 .. contents:: Contents
    :local:
@@ -87,7 +87,7 @@ NeoContracts owns the project-level types and typed port tables shared between N
 
 **Source files**
 
-`Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_Types.h>`__, `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_CameraTypes.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_HttpTypes.h>`__, `module.cmake <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/module.cmake>`__.
+`Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_Types.h>`__, `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_CameraTypes.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_HttpTypes.h>`__, `module.cmake <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/module.cmake>`__.
 
 Added in revision 1.1: ``Neo_NetworkTypes.h``.
 
@@ -104,14 +104,14 @@ Added in revision 1.1: ``Neo_NetworkTypes.h``.
    * - ``NEOCAM-SWS-NeoContracts-001``
      - Carry frame payload metadata and a release token through module boundaries.
      - :ref:`Shared frame and lease contract <sws-neocontracts-frame>`
-     - `Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_Types.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_HttpTypes.h>`__ and the ``camera_buffers`` and ``application`` host cases.
+     - `Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_Types.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_HttpTypes.h>`__ and the ``camera_buffers`` and ``application`` host cases.
    * - ``NEOCAM-SWS-NeoContracts-002``
      - Expose a common immutable view of presets.
      - :ref:`Product profile lookup <sws-neocontracts-profiles>`
      - ``GConf/CameraProfiles/Neo_Profiles.c`` and ``test/test_application.c``.
 
    * - ``NEOCAM-SWS-NeoContracts-003``
-     - Describe the external network link without the passphrase, and give the HTTP transport typed ports for status, join and forget. Allocated from ``SRS_NeoCam_00005``, ``-00007``.
+     - Describe the external network link without the passphrase, and give the HTTP transport typed ports for status, join and forget. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007``.
      - :ref:`External network contract <sws-neocontracts-network>`
      - ``Neo_NetworkTypes.h``, ``Neo_HttpTypes.h`` and the host cases ``TC_HttpSrv_NET_001`` to ``-009`` and ``TC_NeoCam_NET_001`` to ``-010``.
 
@@ -287,7 +287,7 @@ Camera and HTTP types
    * - Representation / range
      - State, requested/active profile, epoch, frame counters, timing, JPEG sizes, free memory, task stack, build/network settings and last errors.
    * - Description
-     - For the full field inventory see `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_CameraTypes.h>`__. Cadence is represented by ``capture_fps_x100`` and durations with a ``_us`` suffix are in microseconds.
+     - For the full field inventory see `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_CameraTypes.h>`__. Cadence is represented by ``capture_fps_x100`` and durations with a ``_us`` suffix are in microseconds.
    * - Available via
      - ``Neo_CameraTypes.h``
 

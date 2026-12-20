@@ -16,9 +16,9 @@ Specification of WifiStack
    * - Status
      - Reference for the selected NeoCam release
    * - Selected ref
-     - Commit ``22613ec`` (external network change, after ``wifistack/1.0.0@neotech/prototype``)
+     - Commit ``aaf6a9b`` (external network change, after ``wifistack/1.0.0@neotech/prototype``)
    * - Source commit
-     - `22613ec61715f55380275c41a5636ef1ad7815a2 <https://github.com/NeoTech-vietnam/WifiStack/tree/22613ec61715f55380275c41a5636ef1ad7815a2>`__
+     - `aaf6a9b3195e029a5e74fe046af2514c053232da <https://github.com/NeoTech-vietnam/WifiStack/tree/aaf6a9b3195e029a5e74fe046af2514c053232da>`__
 
 .. list-table:: Document change history
    :header-rows: 1
@@ -115,7 +115,7 @@ The requirements this specification refines are in the software requirements doc
 
 **Source files**
 
-`WifiMgr/WifiMgr.h <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/WifiMgr/WifiMgr.h>`__, `WifiMgr/WifiMgr_ConfigTypes.h <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/WifiMgr/WifiMgr_ConfigTypes.h>`__, `WifiMgr/WifiMgr_Config.c <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/WifiMgr/WifiMgr_Config.c>`__, `WifiMgr/WifiMgr.c <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/WifiMgr/WifiMgr.c>`__, `WifiIf/WifiIf.h <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/WifiIf/WifiIf.h>`__, `WifiIf/WifiIf_EspIdf.c <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/WifiIf/WifiIf_EspIdf.c>`__, `module.cmake <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/module.cmake>`__.
+`WifiMgr/WifiMgr.h <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/WifiMgr/WifiMgr.h>`__, `WifiMgr/WifiMgr_ConfigTypes.h <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/WifiMgr/WifiMgr_ConfigTypes.h>`__, `WifiMgr/WifiMgr_Config.c <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/WifiMgr/WifiMgr_Config.c>`__, `WifiMgr/WifiMgr.c <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/WifiMgr/WifiMgr.c>`__, `WifiIf/WifiIf.h <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/WifiIf/WifiIf.h>`__, `WifiIf/WifiIf_EspIdf.c <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/WifiIf/WifiIf_EspIdf.c>`__, `module.cmake <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/module.cmake>`__.
 
 Added in revision 1.1: ``WifiMgr/WifiMgr_Credentials.c``, ``WifiIf/WifiCred.h``, ``WifiIf/WifiCred_EspIdf.c`` and ``test/test_wifi_credentials.c``.
 
@@ -132,11 +132,11 @@ Added in revision 1.1: ``WifiMgr/WifiMgr_Credentials.c``, ``WifiIf/WifiCred.h``,
    * - ``NEOCAM-SWS-WifiStack-001``
      - Validate configuration and wait for event-driven AP state.
      - :ref:`WifiMgr validation and readiness <sws-wifistack-manager>`
-     - `test/test_wifi_config.c <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/test/test_wifi_config.c>`__, `test/test_wifi_manager.c <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/test/test_wifi_manager.c>`__
+     - `test/test_wifi_config.c <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/test/test_wifi_config.c>`__, `test/test_wifi_manager.c <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/test/test_wifi_manager.c>`__
    * - ``NEOCAM-SWS-WifiStack-002``
      - Manage AP resources and publish Wi-Fi event readiness.
      - :ref:`WifiIf ownership and events <sws-wifistack-adapter>`
-     - `WifiIf/WifiIf_EspIdf.c <https://github.com/NeoTech-vietnam/WifiStack/blob/22613ec61715f55380275c41a5636ef1ad7815a2/WifiIf/WifiIf_EspIdf.c>`__. Host tests use a fake WifiIf.
+     - `WifiIf/WifiIf_EspIdf.c <https://github.com/NeoTech-vietnam/WifiStack/blob/aaf6a9b3195e029a5e74fe046af2514c053232da/WifiIf/WifiIf_EspIdf.c>`__. Host tests use a fake WifiIf.
    * - ``NEOCAM-SWS-WifiStack-003``
      - Resolve per-device credentials from NVS before the driver is initialized. Factory records win and are never rewritten; the required policy fails closed. Refines ``SRS_WifiStack_00001``, ``-00002``, ``-00003``, ``-00004``, ``-00007``.
      - :ref:`Credential resolution <sws-wifistack-credentials>`

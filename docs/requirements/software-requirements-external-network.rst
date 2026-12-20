@@ -243,30 +243,34 @@ Upward, every requirement derives from ``STK_NeoCam_00015``.
    * - ``SRS_NeoCam_00002``
      - ``SRS_WifiStack_00010``, ``-00013``; ``NEOCAM-SWS-WifiStack-008``, ``-009``.
    * - ``SRS_NeoCam_00003``
-     - ``NEOCAM-SWS-HttpSrv-004`` in :doc:`../specifications/HttpSrv`;
+     - ``NEOCAM-SWS-NeoContracts-003`` in :doc:`../specifications/NeoContracts`;
+       ``NEOCAM-SWS-HttpSrv-004`` in :doc:`../specifications/HttpSrv`;
        ``NEOCAM-SWS-Rte-003`` in :doc:`../specifications/Rte`;
        ``NEOCAM-SWS-CamApp-005``, ``-006`` in :doc:`../specifications/CamApp`.
    * - ``SRS_NeoCam_00004``
      - ``SRS_WifiStack_00012``; ``NEOCAM-SWS-WifiStack-008``.
    * - ``SRS_NeoCam_00005``
      - ``SRS_WifiStack_00014``; ``NEOCAM-SWS-WifiStack-010``;
-       ``NEOCAM-SWS-NeoContracts-003`` in :doc:`../specifications/NeoContracts`;
+       ``NEOCAM-SWS-NeoContracts-003``;
        ``NEOCAM-SWS-HttpSrv-004``; ``NEOCAM-SWS-Rte-003``;
        ``NEOCAM-SWS-CamApp-005``, ``-006``.
    * - ``SRS_NeoCam_00006``
      - ``SRS_WifiStack_00016``; ``NEOCAM-SWS-WifiStack-007``;
+       ``NEOCAM-SWS-NeoContracts-003``;
        ``NEOCAM-SWS-HttpSrv-004``; ``NEOCAM-SWS-Rte-003``;
        ``NEOCAM-SWS-CamApp-005``, ``-006``.
    * - ``SRS_NeoCam_00007``
      - ``SRS_WifiStack_00014``, ``-00017``; ``NEOCAM-SWS-WifiStack-010``, ``-012``;
        ``NEOCAM-SWS-NeoContracts-003``; ``NEOCAM-SWS-HttpSrv-006``;
-       ``NEOCAM-SWS-Rte-003``; ``NEOCAM-SWS-CamApp-005``.
+       ``NEOCAM-SWS-Rte-003``; ``NEOCAM-SWS-CamApp-005``, ``-006``.
    * - ``SRS_NeoCam_00008``
      - ``SRS_WifiStack_00015``; ``NEOCAM-SWS-WifiStack-011``.
    * - ``SRS_NeoCam_00009``
      - ``NEOCAM-SWS-HttpSrv-005``.
    * - ``SRS_NeoCam_00010``
-     - ``SRS_WifiStack_00017``; ``NEOCAM-SWS-WifiStack-007``.
+     - ``SRS_WifiStack_00017``; ``NEOCAM-SWS-WifiStack-007``;
+       ``NEOCAM-SWS-HttpSrv-004``; ``NEOCAM-SWS-Rte-003``;
+       ``NEOCAM-SWS-CamApp-005``.
 
 6 Verification
 --------------
@@ -298,7 +302,7 @@ verifies.
      - Passed
    * - ``TC_NeoCam_UI_001`` to ``-006`` (section 6.2)
      - The dashboard in a browser against a simulated camera.
-       ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007``, ``-00009``.
+       ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007``.
      - Passed once by hand; not part of continuous integration
    * - Firmware build in continuous integration
      - The ESP-IDF Wi-Fi adapter and the composition compile and link, and
@@ -346,7 +350,7 @@ integration runs them on every pull request.
        state, the failure cause, the name and the address, and never the
        passphrase.
      - ``NEOCAM-SWS-WifiStack-007``, ``-010``; ``SRS_WifiStack_00010``,
-       ``-00012``, ``-00014``; ``SRS_NeoCam_00001``, ``-00005``, ``-00007``
+       ``-00014``; ``SRS_NeoCam_00001``, ``-00005``, ``-00007``
    * - ``TC_WifiStack_NET_006``
      - A restart selects the stored network again before the radio starts.
      - ``NEOCAM-SWS-WifiStack-008``; ``SRS_WifiStack_00012``;
@@ -503,8 +507,7 @@ yet a script in the repository.
    * - ``TC_NeoCam_UI_002``
      - "Join" sends the name and passphrase as ``application/json`` and then
        empties the passphrase field.
-     - ``NEOCAM-SWS-CamApp-006``; ``SRS_NeoCam_00003``, ``-00007``,
-       ``-00009``
+     - ``NEOCAM-SWS-CamApp-006``; ``SRS_NeoCam_00003``, ``-00007``
    * - ``TC_NeoCam_UI_003``
      - An error answer from the camera is shown to the user.
      - ``NEOCAM-SWS-CamApp-006``; ``SRS_NeoCam_00003``

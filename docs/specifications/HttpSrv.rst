@@ -16,9 +16,9 @@ Specification of HttpSrv
    * - Status
      - Reference for the selected NeoCam release
    * - Selected ref
-     - Commit ``05b363c`` (external network change, after ``httpsrv/1.0.0@neotech/prototype``)
+     - Commit ``ab495d9`` (external network change, after ``httpsrv/1.0.0@neotech/prototype``)
    * - Source commit
-     - `05b363cf121ff79776eb735a4dfa0b2df84913c8 <https://github.com/NeoTech-vietnam/HttpSrv/tree/05b363cf121ff79776eb735a4dfa0b2df84913c8>`__
+     - `ab495d94a9230136533f251c4fb09d9969aa8d8e <https://github.com/NeoTech-vietnam/HttpSrv/tree/ab495d94a9230136533f251c4fb09d9969aa8d8e>`__
 
 .. list-table:: Document change history
    :header-rows: 1
@@ -31,7 +31,7 @@ Specification of HttpSrv
      - Initial specification of the manifest-selected implementation.
    * - 2026-12-20
      - 1.1
-     - External network endpoints ``GET``, ``POST`` and ``DELETE /api/network`` (``NEOCAM-SWS-HttpSrv-004`` to ``-006``), allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007`` and ``-00009`` in ``NEOCAM-SRS-ExternalNetwork``. The handler table grows from the SDK default of 8 to 10 entries. Each new or changed function, type and setting carries a ``TRACE[...]`` comment with its requirement IDs, and each test case has an ID.
+     - External network endpoints ``GET``, ``POST`` and ``DELETE /api/network`` (``NEOCAM-SWS-HttpSrv-004`` to ``-006``), allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007``, ``-00009`` and ``-00010`` in ``NEOCAM-SRS-ExternalNetwork``. The handler table grows from the SDK default of 8 to 10 entries. Each new or changed function, type and setting carries a ``TRACE[...]`` comment with its requirement IDs, and each test case has an ID.
 
 .. contents:: Contents
    :local:
@@ -95,7 +95,7 @@ HttpSrv owns ESP-IDF HTTP transport for NeoCam. It attaches application callback
 
 **Source files**
 
-`HttpSrv.h <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/HttpSrv.h>`__, `HttpSrv_ConfigTypes.h <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/HttpSrv_ConfigTypes.h>`__, `HttpSrv.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/HttpSrv.c>`__, `HttpSrv_EspIdf.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/HttpSrv_EspIdf.c>`__, `HttpSrv_Internal.h <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/HttpSrv_Internal.h>`__, `HttpSrv_MemMap.h <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/HttpSrv_MemMap.h>`__, `module.cmake <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/module.cmake>`__.
+`HttpSrv.h <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/HttpSrv.h>`__, `HttpSrv_ConfigTypes.h <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/HttpSrv_ConfigTypes.h>`__, `HttpSrv.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/HttpSrv.c>`__, `HttpSrv_EspIdf.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/HttpSrv_EspIdf.c>`__, `HttpSrv_Internal.h <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/HttpSrv_Internal.h>`__, `HttpSrv_MemMap.h <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/HttpSrv_MemMap.h>`__, `module.cmake <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/module.cmake>`__.
 
 6 Requirements traceability
 ---------------------------
@@ -110,18 +110,18 @@ HttpSrv owns ESP-IDF HTTP transport for NeoCam. It attaches application callback
    * - ``NEOCAM-SWS-HttpSrv-001``
      - Keep image transfer work off the synchronous server task.
      - :ref:`Route registration and separation <sws-httpsrv-routes>`
-     - `test/test_http_srv.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/test/test_http_srv.c>`__
+     - `test/test_http_srv.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/test/test_http_srv.c>`__
    * - ``NEOCAM-SWS-HttpSrv-002``
      - Release a borrowed frame and finish the async request on failure.
      - :ref:`Bounded send and lease cleanup <sws-httpsrv-leases>`
-     - `test/test_http_srv.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/test/test_http_srv.c>`__
+     - `test/test_http_srv.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/test/test_http_srv.c>`__
    * - ``NEOCAM-SWS-HttpSrv-003``
      - Keep the server live when asynchronous workers have not quiesced.
      - :ref:`Quiescent shutdown <sws-httpsrv-shutdown>`
-     - `test/test_http_srv.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/05b363cf121ff79776eb735a4dfa0b2df84913c8/test/test_http_srv.c>`__
+     - `test/test_http_srv.c <https://github.com/NeoTech-vietnam/HttpSrv/blob/ab495d94a9230136533f251c4fb09d9969aa8d8e/test/test_http_srv.c>`__
 
    * - ``NEOCAM-SWS-HttpSrv-004``
-     - Serve the external network status and accept join and forget commands through the application ports. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``.
+     - Serve the external network status and accept join and forget commands through the application ports, and answer with an error when the application could not store or apply a join. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00010``.
      - :ref:`External network commands <sws-httpsrv-network>`
      - ``test/test_http_srv.c``, cases ``TC_HttpSrv_NET_001`` to ``-005`` and ``-007`` to ``-009``
    * - ``NEOCAM-SWS-HttpSrv-005``

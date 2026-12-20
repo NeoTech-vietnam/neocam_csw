@@ -21,8 +21,7 @@
  */
 #define WIFI_MGR_STATION_RETRY_MS 30000U
 
-/** @brief   TRACE[SRS_NeoCam_00008], TRACE[SRS_NeoCam_00002], TRACE[SRS_WifiStack_00015],
- *           TRACE[NEOCAM-SWS-WifiStack-011]
+/** @brief   TRACE[SRS_NeoCam_00008], TRACE[SRS_WifiStack_00015], TRACE[NEOCAM-SWS-WifiStack-011]
  *  @details Time between two spaced attempts while a client uses the SoftAP, in
  *           milliseconds. It is longer because each attempt scans, which takes the one
  *           radio away from the SoftAP channel for a moment and disturbs that client.
@@ -58,7 +57,7 @@ _Static_assert(NEOCAM_WIFI_PROVISIONING == WIFIMGR_PROVISION_GENERATE ||
                NEOCAM_WIFI_LOG_CREDENTIALS == 0,
                "Release (required) provisioning must not log the passphrase");
 
-/** @brief   TRACE[SRS_NeoCam_00008], TRACE[SRS_NeoCam_00002], TRACE[NEOCAM-SWS-WifiStack-011]
+/** @brief   TRACE[SRS_NeoCam_00008], TRACE[SRS_WifiStack_00015], TRACE[NEOCAM-SWS-WifiStack-011]
  *  @details Build-time check of the retry settings above: attempts must leave the radio to
  *           the SoftAP between them, and never follow faster while a client uses it.
  */
