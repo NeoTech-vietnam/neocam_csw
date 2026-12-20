@@ -15,6 +15,14 @@ static const Rte_DiagnosticPortsType diagnostic_ports = {
     CamDiag_Init, CamDiag_Captured, CamDiag_Failed, CamDiag_StreamOpened,
     CamDiag_StreamFrame, CamDiag_GetJson
 };
+/** @brief   TRACE[SRS_NeoCam_00003], TRACE[SRS_NeoCam_00005], TRACE[SRS_NeoCam_00006],
+ *           TRACE[NEOCAM-SWS-Rte-003], TRACE[NEOCAM-SWS-CamApp-005]
+ *  @details Supervisor services the Rte offers to the user interface. Changed for the
+ *           external network: the table now also connects the status report
+ *           (network_json), the join request (join_network) and the forget request
+ *           (forget_network) to CamSupv. The members are named, so a port can never be
+ *           connected to the wrong service when the table grows.
+ */
 static const Rte_SupervisorPortsType supervisor_ports = {
     .select_profile = CamSupv_SelectProfile, .photo = CamSupv_Photo,
     .profile_json = CamSupv_ProfileJson, .network_json = CamSupv_NetworkJson,

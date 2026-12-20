@@ -16,9 +16,9 @@ Specification of NeoContracts
    * - Status
      - Reference for the selected NeoCam release
    * - Selected ref
-     - Commit ``2e5479b`` (home network change, after ``neocontracts/1.0.0@neotech/prototype``)
+     - Commit ``3ed490b`` (external network change, after ``neocontracts/1.0.0@neotech/prototype``)
    * - Source commit
-     - `2e5479b5433eb6ef7970f1b90b471a0cf0747214 <https://github.com/NeoTech-vietnam/NeoContracts/tree/2e5479b5433eb6ef7970f1b90b471a0cf0747214>`__
+     - `3ed490b4e6498717a5dd16bc95966ec5167eb83a <https://github.com/NeoTech-vietnam/NeoContracts/tree/3ed490b4e6498717a5dd16bc95966ec5167eb83a>`__
 
 .. list-table:: Document change history
    :header-rows: 1
@@ -31,7 +31,7 @@ Specification of NeoContracts
      - Initial specification of the manifest-selected implementation.
    * - 2026-12-20
      - 1.1
-     - Home network contract (``NEOCAM-SWS-NeoContracts-003``): ``Neo_NetworkTypes.h`` and the ports ``network``, ``join_network`` and ``forget_network`` in ``Neo_HttpPortsType``. Allocated from ``SRS_NeoCam_00005`` and ``-00007`` in ``NEOCAM-SRS-HomeNetwork``.
+     - External network contract (``NEOCAM-SWS-NeoContracts-003``): ``Neo_NetworkTypes.h`` and the ports ``network``, ``join_network`` and ``forget_network`` in ``Neo_HttpPortsType``. Allocated from ``SRS_NeoCam_00005`` and ``-00007`` in ``NEOCAM-SRS-ExternalNetwork``. Each new type, setting and port carries a ``TRACE[...]`` comment with its requirement IDs.
 
 .. contents:: Contents
    :local:
@@ -70,7 +70,7 @@ NeoContracts owns the project-level types and typed port tables shared between N
 * Consumers may read a JPEG through its frame descriptor only until the corresponding lease is released.
 * The profile count is a table bound. Preview selection excludes the photo preset.
 * The shared types use CUCEL standard types and carry no ESP-IDF handles.
-* A home network passphrase crosses a module boundary only as a call argument that is valid during the call. No shared type stores it.
+* An external network passphrase crosses a module boundary only as a call argument that is valid during the call. No shared type stores it.
 
 5 Dependencies and file structure
 ---------------------------------
@@ -87,7 +87,7 @@ NeoContracts owns the project-level types and typed port tables shared between N
 
 **Source files**
 
-`Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/2e5479b5433eb6ef7970f1b90b471a0cf0747214/Neo_Types.h>`__, `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/2e5479b5433eb6ef7970f1b90b471a0cf0747214/Neo_CameraTypes.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/2e5479b5433eb6ef7970f1b90b471a0cf0747214/Neo_HttpTypes.h>`__, `module.cmake <https://github.com/NeoTech-vietnam/NeoContracts/blob/2e5479b5433eb6ef7970f1b90b471a0cf0747214/module.cmake>`__.
+`Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_Types.h>`__, `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_CameraTypes.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_HttpTypes.h>`__, `module.cmake <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/module.cmake>`__.
 
 Added in revision 1.1: ``Neo_NetworkTypes.h``.
 
@@ -104,16 +104,16 @@ Added in revision 1.1: ``Neo_NetworkTypes.h``.
    * - ``NEOCAM-SWS-NeoContracts-001``
      - Carry frame payload metadata and a release token through module boundaries.
      - :ref:`Shared frame and lease contract <sws-neocontracts-frame>`
-     - `Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/2e5479b5433eb6ef7970f1b90b471a0cf0747214/Neo_Types.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/2e5479b5433eb6ef7970f1b90b471a0cf0747214/Neo_HttpTypes.h>`__ and the ``camera_buffers`` and ``application`` host cases.
+     - `Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_Types.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_HttpTypes.h>`__ and the ``camera_buffers`` and ``application`` host cases.
    * - ``NEOCAM-SWS-NeoContracts-002``
      - Expose a common immutable view of presets.
      - :ref:`Product profile lookup <sws-neocontracts-profiles>`
      - ``GConf/CameraProfiles/Neo_Profiles.c`` and ``test/test_application.c``.
 
    * - ``NEOCAM-SWS-NeoContracts-003``
-     - Describe the home network link without the passphrase, and give the HTTP transport typed ports for status, join and forget. Allocated from ``SRS_NeoCam_00005``, ``-00007``.
-     - :ref:`Home network contract <sws-neocontracts-network>`
-     - ``Neo_NetworkTypes.h``, ``Neo_HttpTypes.h`` and the ``http_srv`` and ``application`` host cases.
+     - Describe the external network link without the passphrase, and give the HTTP transport typed ports for status, join and forget. Allocated from ``SRS_NeoCam_00005``, ``-00007``.
+     - :ref:`External network contract <sws-neocontracts-network>`
+     - ``Neo_NetworkTypes.h``, ``Neo_HttpTypes.h`` and the host cases ``TC_HttpSrv_NET_001`` to ``-009`` and ``TC_NeoCam_NET_001`` to ``-010``.
 
 7 Functional specification
 --------------------------
@@ -134,10 +134,10 @@ Profile lookup returns a pointer to the corresponding product entry by ID or exa
 
 .. _sws-neocontracts-network:
 
-Home network contract
-~~~~~~~~~~~~~~~~~~~~~
+External network contract
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``Neo_NetworkStatusType`` describes the link to the user's home network: state, cause of the latest failed attempt, network name and IPv4 address. The camera's own access point is not part of the state, because it is available in every value. The structure has no passphrase member. The name is at most 32 bytes and the passphrase at most 63 characters, as in the Wi-Fi standard; the constants ``NEO_NETWORK_SSID_MAX_LENGTH`` and ``NEO_NETWORK_PASSWORD_MAX_LENGTH`` carry these limits.
+``Neo_NetworkStatusType`` describes the link to an external network: state, cause of the latest failed attempt, network name and IPv4 address. The camera's own access point is not part of the state, because it is available in every value. The structure has no passphrase member. The name is at most 32 bytes and the passphrase at most 63 characters, as in the Wi-Fi standard; the constants ``NEO_NETWORK_SSID_MAX_LENGTH`` and ``NEO_NETWORK_PASSWORD_MAX_LENGTH`` carry these limits.
 
 The HTTP port table has three more callbacks. ``network`` writes the status as text, like ``profile``. ``join_network`` takes the name and passphrase as NUL-terminated strings that the caller clears after the call. ``forget_network`` takes no argument.
 
@@ -287,7 +287,7 @@ Camera and HTTP types
    * - Representation / range
      - State, requested/active profile, epoch, frame counters, timing, JPEG sizes, free memory, task stack, build/network settings and last errors.
    * - Description
-     - For the full field inventory see `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/2e5479b5433eb6ef7970f1b90b471a0cf0747214/Neo_CameraTypes.h>`__. Cadence is represented by ``capture_fps_x100`` and durations with a ``_us`` suffix are in microseconds.
+     - For the full field inventory see `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/3ed490b4e6498717a5dd16bc95966ec5167eb83a/Neo_CameraTypes.h>`__. Cadence is represented by ``capture_fps_x100`` and durations with a ``_us`` suffix are in microseconds.
    * - Available via
      - ``Neo_CameraTypes.h``
 
@@ -304,7 +304,7 @@ Camera and HTTP types
    * - Representation / range
      - ``page``, ``metrics``, ``frame``, ``stream_next``, ``photo``, ``profile``, ``select_profile``, ``release``, ``stream_opened``, ``stream_frame``, ``network``, ``join_network``, ``forget_network``.
    * - Description
-     - Typed callbacks for content, capture, frame delivery, profile selection, lease release, stream diagnostics and home network setup.
+     - Typed callbacks for content, capture, frame delivery, profile selection, lease release, stream diagnostics and external network setup.
    * - Available via
      - ``Neo_HttpTypes.h``
 
@@ -321,7 +321,7 @@ Camera and HTTP types
    * - Representation / range
      - ``NEO_NETWORK_NOT_CONFIGURED`` (0), ``NEO_NETWORK_CONNECTING`` (1), ``NEO_NETWORK_CONNECTED`` (2).
    * - Description
-     - No home network stored; joining or waiting for the next attempt; joined and holding an IPv4 address.
+     - No external network stored; joining or waiting for the next attempt; joined and holding an IPv4 address.
    * - Available via
      - ``Neo_NetworkTypes.h``
 
@@ -355,7 +355,7 @@ Camera and HTTP types
    * - Representation / range
      - ``Neo_NetworkStateType state``, ``Neo_NetworkFailureType failure``, ``char ssid[33]`` NUL-terminated, ``uint8 address[4]`` IPv4 in network order.
    * - Description
-     - Home network link as shown to the user. The name is empty when not configured; the address is zero unless connected.
+     - External network link as shown to the user. The name is empty when not configured; the address is zero unless connected.
    * - Available via
      - ``Neo_NetworkTypes.h``
 

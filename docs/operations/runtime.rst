@@ -58,7 +58,7 @@ Edit the module's C configuration, then rebuild:
 | bandwidth, two associated        |                                         |
 | stations                         |                                         |
 +----------------------------------+-----------------------------------------+
-| Home network retry intervals     | ``Conf/WifiStack/WifiMgr_Cfg.h``        |
+| External network retry intervals | ``Conf/WifiStack/WifiMgr_Cfg.h``        |
 +----------------------------------+-----------------------------------------+
 | HTTP port, socket timeout,       | ``Conf/HttpSrv/HttpSrv_Cfg.c``          |
 | worker stack, send deadlines and |                                         |
@@ -80,10 +80,11 @@ Use
 
 Join the camera's configured access point and open http://192.168.4.1/. Your device may report that the network has no internet access.
 
-To keep Internet access on the phone, put the camera on your home Wi-Fi once:
-open "Home Wi-Fi" on the dashboard, enter the network name and passphrase and
-press "Join". When the dashboard shows the camera's address, move the phone
-back to the home network and open that address. See
+To keep Internet access on the phone, let the camera join the Wi-Fi network
+the phone uses (the external network: a router, or a phone hotspot when away
+from home). Open "Wi-Fi network" on the dashboard, enter the network name and
+passphrase and press "Join". When the dashboard shows the camera's address,
+move the phone to the external network and open that address. See
 :doc:`wifi-credentials` for details and limits.
 
 +-----------------------+----------------------------------------------+
@@ -111,14 +112,14 @@ back to the home network and open that address. See
 | ``POST /api/profile`` | JSON ``{"profile":"smooth"}``; 202 means     |
 |                       | accepted, poll GET for completion            |
 +-----------------------+----------------------------------------------+
-| ``GET /api/network``  | Home network link: state, name, address and  |
-|                       | cause of the latest failure                  |
+| ``GET /api/network``  | External network link: state, name, address  |
+|                       | and cause of the latest failure              |
 +-----------------------+----------------------------------------------+
 | ``POST /api/network`` | JSON ``{"ssid":"…","password":"…"}`` sent as |
 |                       | ``application/json``; 202 means joining      |
 |                       | started, poll GET for the result             |
 +-----------------------+----------------------------------------------+
-| ``DELETE``            | Forgets the home network                     |
+| ``DELETE``            | Forgets the external network                 |
 | ``/api/network``      |                                              |
 +-----------------------+----------------------------------------------+
 

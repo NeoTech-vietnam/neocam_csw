@@ -9,7 +9,7 @@ packages:
     dest: BswLib
   CamApp:
     repo: https://github.com/NeoTech-vietnam/CamApp.git
-    ref: 359622c55e384f7ca275caa56899c82387f8e461
+    ref: 47d203a9947f03998fd7db94c86f72380ea2a060
     dest: CamApp
   CamIo:
     repo: https://github.com/NeoTech-vietnam/CamIo.git
@@ -29,7 +29,7 @@ packages:
     dest: EbOs
   HttpSrv:
     repo: https://github.com/NeoTech-vietnam/HttpSrv.git
-    ref: e4761dc980895e5651f0c191f027533e953d98b2
+    ref: 05b363cf121ff79776eb735a4dfa0b2df84913c8
     dest: HttpSrv
   LocalTime:
     repo: https://github.com/NeoTech-vietnam/LocalTime.git
@@ -37,13 +37,13 @@ packages:
     dest: LocalTime
   NeoContracts:
     repo: https://github.com/NeoTech-vietnam/NeoContracts.git
-    ref: 2e5479b5433eb6ef7970f1b90b471a0cf0747214
+    ref: 3ed490b4e6498717a5dd16bc95966ec5167eb83a
     dest: NeoContracts
   Rte:
     repo: https://github.com/NeoTech-vietnam/Rte.git
-    ref: 12218b530952cd0e0173a163d7a2323da0a0d3a9
+    ref: 194940dc884dffbf9b0f578669a60792a5ea0ff9
     dest: Rte
   WifiStack:
     repo: https://github.com/NeoTech-vietnam/WifiStack.git
-    ref: bb6d9912ae9881539f176d9f6872dccab9aa4c6f
+    ref: 22613ec61715f55380275c41a5636ef1ad7815a2
     dest: WifiStack

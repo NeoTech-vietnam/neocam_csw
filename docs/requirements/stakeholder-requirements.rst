@@ -45,9 +45,9 @@ Stakeholder Requirements of NeoCam
        ``STK_NeoCam_C12``.
    * - 2026-12-20
      - 1.2
-     - Product owner decision on the Wi-Fi role: the camera joins the home
+     - Product owner decision on the Wi-Fi role: the camera joins the external
        network and keeps its own access point. ``STK_NeoCam_00015`` is now
-       refined by ``NEOCAM-SRS-HomeNetwork`` and implemented; the test on the
+       refined by ``NEOCAM-SRS-ExternalNetwork`` and implemented; the test on the
        board is open.
 
 1 Purpose and scope
@@ -401,13 +401,13 @@ capture and long runs have not been measured on a board.
      - All modes and stored settings.
    * - ``STK_NeoCam_00015``
      - Implemented, not verified on the board
-     - The camera joins the user's home Wi-Fi next to its own access point.
-       The user enters the network once on the dashboard; a phone on the home
+     - The camera joins an external Wi-Fi network next to its own access point.
+       The user enters the network once on the dashboard; a phone on the external
        network then reaches the camera and keeps its Internet access. Host
-       tests pass. See :doc:`software-requirements-home-network`.
-     - The test on the board in section 6.1 of
-       :doc:`software-requirements-home-network`. A sign-in for the web
-       interface, now that every device on the home network can reach it
+       tests pass. See :doc:`software-requirements-external-network`.
+     - The test on the board in section 6.3 of
+       :doc:`software-requirements-external-network`. A sign-in for the web
+       interface, now that every device on the external network can reach it
        (``STK_NeoCam_OP04``).
 
 In the terms of the source, the firmware has reached the bench prototype:
@@ -489,7 +489,7 @@ requirement themselves yet.
        :doc:`../specifications/WifiStack`.
    * - ``STK_NeoCam_00015``
      - ``SRS_NeoCam_00001`` to ``SRS_NeoCam_00010`` in
-       :doc:`software-requirements-home-network`, which names the module
+       :doc:`software-requirements-external-network`, which names the module
        requirements and specifications that refine them.
    * - ``STK_NeoCam_C03``
      - :doc:`../architecture/architecture`; ``NEOCAM-SWS-Rte-001`` and
@@ -524,7 +524,7 @@ single one.
    * - ``STK_NeoCam_OP04``
      - Decide how viewing is authorized on the final product
        (``STK_NeoCam_00003``). The per-device SoftAP passphrase is the only
-       mechanism on the camera's own access point. On the home network there
+       mechanism on the camera's own access point. On the external network there
        is none: every device on that network can view and control the camera.
    * - ``STK_NeoCam_OP05``
      - Confirm or change the *Proposed* requirements ``STK_NeoCam_00013`` and

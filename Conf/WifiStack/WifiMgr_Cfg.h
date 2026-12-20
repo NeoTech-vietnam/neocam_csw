@@ -3,12 +3,32 @@
 #include "WifiMgr_ConfigTypes.h"
 
 #define WIFI_MGR_STATE_TIMEOUT_MS 5000U
-/* Home network: a few quick attempts, then spaced ones, and spaced further while a client
- * uses the SoftAP, because each attempt scans away from the SoftAP channel for a moment. */
+
+/** @brief   TRACE[SRS_NeoCam_00008], TRACE[SRS_WifiStack_00015], TRACE[NEOCAM-SWS-WifiStack-011]
+ *  @details Number of quick attempts to join the external network after the link fails or
+ *           is lost, before the camera falls back to the spaced attempts below.
+ */
 #define WIFI_MGR_STATION_FAST_RETRIES 3U
+
+/** @brief   TRACE[SRS_NeoCam_00008], TRACE[SRS_WifiStack_00015], TRACE[NEOCAM-SWS-WifiStack-011]
+ *  @details Time between two quick attempts, in milliseconds.
+ */
 #define WIFI_MGR_STATION_FAST_RETRY_MS 1000U
+
+/** @brief   TRACE[SRS_NeoCam_00008], TRACE[SRS_WifiStack_00015], TRACE[NEOCAM-SWS-WifiStack-011]
+ *  @details Time between two spaced attempts while no client uses the SoftAP, in
+ *           milliseconds. Attempts never stop.
+ */
 #define WIFI_MGR_STATION_RETRY_MS 30000U
+
+/** @brief   TRACE[SRS_NeoCam_00008], TRACE[SRS_NeoCam_00002], TRACE[SRS_WifiStack_00015],
+ *           TRACE[NEOCAM-SWS-WifiStack-011]
+ *  @details Time between two spaced attempts while a client uses the SoftAP, in
+ *           milliseconds. It is longer because each attempt scans, which takes the one
+ *           radio away from the SoftAP channel for a moment and disturbs that client.
+ */
 #define WIFI_MGR_STATION_BUSY_RETRY_MS 120000U
+
 #ifndef NEOCAM_WIFI_CHANNEL
 #define NEOCAM_WIFI_CHANNEL 1
 #endif
@@ -37,9 +57,15 @@ _Static_assert(NEOCAM_WIFI_LOG_CREDENTIALS == 0 || NEOCAM_WIFI_LOG_CREDENTIALS =
 _Static_assert(NEOCAM_WIFI_PROVISIONING == WIFIMGR_PROVISION_GENERATE ||
                NEOCAM_WIFI_LOG_CREDENTIALS == 0,
                "Release (required) provisioning must not log the passphrase");
+
+/** @brief   TRACE[SRS_NeoCam_00008], TRACE[SRS_NeoCam_00002], TRACE[NEOCAM-SWS-WifiStack-011]
+ *  @details Build-time check of the retry settings above: attempts must leave the radio to
+ *           the SoftAP between them, and never follow faster while a client uses it.
+ */
 _Static_assert(WIFI_MGR_STATION_FAST_RETRY_MS >= 100U && WIFI_MGR_STATION_RETRY_MS >= 5000U &&
                WIFI_MGR_STATION_BUSY_RETRY_MS >= WIFI_MGR_STATION_RETRY_MS,
-               "Home network retries must leave the radio to the SoftAP between attempts");
+               "External network retries must leave the radio to the SoftAP between attempts");
+
 _Static_assert(sizeof(NEOCAM_WIFI_SSID_PREFIX) - 1U <= WIFIMGR_SSID_PREFIX_MAX_LENGTH,
                "SSID prefix leaves no room for the device suffix");
 

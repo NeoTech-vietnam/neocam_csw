@@ -16,9 +16,9 @@ Specification of CamApp
    * - Status
      - Reference for the selected NeoCam release
    * - Selected ref
-     - Commit ``359622c`` (home network change, after ``camapp/1.0.0@neotech/prototype``)
+     - Commit ``47d203a`` (external network change, after ``camapp/1.0.0@neotech/prototype``)
    * - Source commit
-     - `359622c55e384f7ca275caa56899c82387f8e461 <https://github.com/NeoTech-vietnam/CamApp/tree/359622c55e384f7ca275caa56899c82387f8e461>`__
+     - `47d203a9947f03998fd7db94c86f72380ea2a060 <https://github.com/NeoTech-vietnam/CamApp/tree/47d203a9947f03998fd7db94c86f72380ea2a060>`__
 
 .. list-table:: Document change history
    :header-rows: 1
@@ -31,7 +31,7 @@ Specification of CamApp
      - Initial specification of the manifest-selected implementation.
    * - 2026-12-20
      - 1.1
-     - Home network setup in the dashboard and the supervisor (``NEOCAM-SWS-CamApp-005`` and ``-006``), allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006`` and ``-00007`` in ``NEOCAM-SRS-HomeNetwork``. The page now declares UTF-8.
+     - External network setup in the dashboard and the supervisor (``NEOCAM-SWS-CamApp-005`` and ``-006``), allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006`` and ``-00007`` in ``NEOCAM-SRS-ExternalNetwork``. The page now declares UTF-8. Each new or changed function, type and setting carries a ``TRACE[...]`` comment with its requirement IDs, and each test case has an ID.
 
 .. contents:: Contents
    :local:
@@ -40,7 +40,7 @@ Specification of CamApp
 1 Introduction and functional overview
 --------------------------------------
 
-CamApp implements the camera dashboard, photo/profile supervision, diagnostic metrics and device-facing glue. The ASW, ASV and DE components use Rte ports to reach the camera services. The dashboard also lets the user put the camera on the home Wi-Fi, so that a phone on that network sees the camera and keeps its Internet access.
+CamApp implements the camera dashboard, photo/profile supervision, diagnostic metrics and device-facing glue. The ASW, ASV and DE components use Rte ports to reach the camera services. The dashboard also lets the user make the camera join an external Wi-Fi network, such as a home router or a phone hotspot, so that a phone on that network sees the camera and keeps its Internet access.
 
 2 Acronyms and abbreviations
 ----------------------------
@@ -74,8 +74,8 @@ CamApp implements the camera dashboard, photo/profile supervision, diagnostic me
 * Borrowed frame descriptors used for diagnostics remain valid during the callback. Frame leases returned by capture must be released.
 * A profile-change result reports admission. The pipeline owns completion and recovery.
 * A join result reports that the request was stored and started. The Wi-Fi stack owns joining and retrying; the dashboard follows it through the status.
-* The dashboard must fit the 6144-byte page buffer of HttpSrv. It is 4679 bytes with the sensor name ``OV3660``.
-* The application does not keep the home network passphrase. It passes it on and never reads it back.
+* The dashboard must fit the 6144-byte page buffer of HttpSrv. It is 4738 bytes with the sensor name ``OV3660``.
+* The application does not keep the external network passphrase. It passes it on and never reads it back.
 
 5 Dependencies and file structure
 ---------------------------------
@@ -94,7 +94,7 @@ CamApp implements the camera dashboard, photo/profile supervision, diagnostic me
 
 **Source files**
 
-`ASW/CamHmi/CamHmi.h <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/ASW/CamHmi/CamHmi.h>`__, `ASW/CamHmi/CamHmi.c <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/ASW/CamHmi/CamHmi.c>`__, `ASW/CamDiag/CamDiag.h <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/ASW/CamDiag/CamDiag.h>`__, `ASW/CamDiag/CamDiag.c <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/ASW/CamDiag/CamDiag.c>`__, `ASV/CamSupv/CamSupv.h <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/ASV/CamSupv/CamSupv.h>`__, `ASV/CamSupv/CamSupv.c <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/ASV/CamSupv/CamSupv.c>`__, `DE/CamDev/CamDev.h <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/DE/CamDev/CamDev.h>`__, `DE/CamDev/CamDev.c <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/DE/CamDev/CamDev.c>`__, `module.cmake <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/module.cmake>`__.
+`ASW/CamHmi/CamHmi.h <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/ASW/CamHmi/CamHmi.h>`__, `ASW/CamHmi/CamHmi.c <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/ASW/CamHmi/CamHmi.c>`__, `ASW/CamDiag/CamDiag.h <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/ASW/CamDiag/CamDiag.h>`__, `ASW/CamDiag/CamDiag.c <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/ASW/CamDiag/CamDiag.c>`__, `ASV/CamSupv/CamSupv.h <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/ASV/CamSupv/CamSupv.h>`__, `ASV/CamSupv/CamSupv.c <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/ASV/CamSupv/CamSupv.c>`__, `DE/CamDev/CamDev.h <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/DE/CamDev/CamDev.h>`__, `DE/CamDev/CamDev.c <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/DE/CamDev/CamDev.c>`__, `module.cmake <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/module.cmake>`__.
 
 6 Requirements traceability
 ---------------------------
@@ -117,20 +117,20 @@ CamApp implements the camera dashboard, photo/profile supervision, diagnostic me
    * - ``NEOCAM-SWS-CamApp-003``
      - Accept named preview presets and expose progress.
      - :ref:`ASV CamSupv profile and still capture <sws-camapp-supervisor>`
-     - `ASV/CamSupv/CamSupv.c <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/ASV/CamSupv/CamSupv.c>`__ and ``test/test_application.c``.
+     - `ASV/CamSupv/CamSupv.c <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/ASV/CamSupv/CamSupv.c>`__ and ``test/test_application.c``.
    * - ``NEOCAM-SWS-CamApp-004``
      - Forward camera access using the typed Rte surface.
      - :ref:`DE CamDev device access <sws-camapp-device>`
-     - `DE/CamDev/CamDev.c <https://github.com/NeoTech-vietnam/CamApp/blob/359622c55e384f7ca275caa56899c82387f8e461/DE/CamDev/CamDev.c>`__ and ``test/test_application.c``.
+     - `DE/CamDev/CamDev.c <https://github.com/NeoTech-vietnam/CamApp/blob/47d203a9947f03998fd7db94c86f72380ea2a060/DE/CamDev/CamDev.c>`__ and ``test/test_application.c``.
 
    * - ``NEOCAM-SWS-CamApp-005``
      - Check a join request before it reaches the Wi-Fi stack, forward join and forget requests, and report the link as JSON with the network name escaped. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007``.
-     - :ref:`ASV CamSupv home network <sws-camapp-network>`
-     - ``application`` host case in ``test/test_application.c``.
+     - :ref:`ASV CamSupv external network <sws-camapp-network>`
+     - ``application`` host case in ``test/test_application.c`` of neocam_csw, cases ``TC_NeoCam_NET_003`` to ``-010``.
    * - ``NEOCAM-SWS-CamApp-006``
-     - Offer a "Home Wi-Fi" section in the dashboard: show the link state and the address to open, take the network name and passphrase, and offer to forget the network. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``.
+     - Offer a "Wi-Fi network" section in the dashboard: show the link state and the address to open, take the network name and passphrase, and offer to forget the network. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``.
      - :ref:`ASW CamHmi dashboard and content <sws-camapp-hmi>`
-     - ``test/test_application.c`` for presence and size; the page was exercised in a browser against a simulated camera. Test on the board pending.
+     - ``test/test_application.c`` of neocam_csw, case ``TC_NeoCam_NET_002``, for presence and size; browser cases ``TC_NeoCam_UI_001`` to ``-006`` of ``NEOCAM-SRS-ExternalNetwork`` against a simulated camera. Test on the board pending.
 
 7 Functional specification
 --------------------------
@@ -142,7 +142,7 @@ ASW CamHmi dashboard and content
 
 The HMI uses initialized camera details for dashboard generation. It exposes callbacks for latest preview, streaming, photo and profile operations. It forwards releases through Rte and reports capture outcomes to diagnostics.
 
-The page is written in two parts so that each string literal stays within the 4095-character limit of portable C. The second part is the "Home Wi-Fi" section. It reads ``GET /api/network`` every three seconds and shows one of: "not set up"; "joining <name>" with "network not found" or "passphrase rejected" when the latest attempt failed; or "<name>" with "connected" when the page was opened through the home network, and otherwise the instruction to switch the phone to that network and open the camera's address there. "Join" sends the name and passphrase with ``POST /api/network`` as ``application/json`` and then empties the passphrase field. "Forget" sends ``DELETE /api/network`` and is hidden while no network is set up. An error text from the camera is shown in place of the state. The page declares ``charset=utf-8`` so that network names and the page's own symbols display correctly.
+The page is written in two parts so that each string literal stays within the 4095-character limit of portable C. The second part is the "Wi-Fi network" section. It reads ``GET /api/network`` every three seconds and shows one of: "not set up"; "joining <name>" with "network not found" or "passphrase rejected" when the latest attempt failed; or "<name>" with "connected" when the page was opened through the external network, and otherwise the instruction to switch the phone to that network and open the camera's address there. "Join" sends the name and passphrase with ``POST /api/network`` as ``application/json`` and then empties the passphrase field. "Forget" sends ``DELETE /api/network`` and is hidden while no network is set up. An error text from the camera is shown in place of the state. The page declares ``charset=utf-8`` so that network names and the page's own symbols display correctly.
 
 .. _sws-camapp-diagnostics:
 
@@ -160,8 +160,8 @@ CamSupv resolves exact preset names, rejects the photo-only preset for preview s
 
 .. _sws-camapp-network:
 
-ASV CamSupv home network
-~~~~~~~~~~~~~~~~~~~~~~~~
+ASV CamSupv external network
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ``CamSupv_JoinNetwork`` returns ``NEO_E_PARAM`` for a null pointer, a name of 0 or more than 32 bytes, or a passphrase of fewer than 8 or more than 63 characters, and otherwise forwards to ``Rte_NetworkJoin``. ``CamSupv_ForgetNetwork`` forwards to ``Rte_NetworkForget``.
 
@@ -481,7 +481,7 @@ ASV CamSupv
    * - Available via
      - ``CamSupv.h``
 
-.. list-table:: CamSupv home network services
+.. list-table:: CamSupv external network services
    :header-rows: 1
 
    * - Service
@@ -495,7 +495,7 @@ ASV CamSupv
      - Forwards a forget request.
    * - ``Neo_StatusType CamSupv_NetworkJson(char *text, uint32 capacity, uint32 *length)``
      - ``NEO_OK``, ``NEO_E_PARAM``, ``NEO_E_TOO_LARGE``, or the Rte result.
-     - Serializes the home network status.
+     - Serializes the external network status.
 
 DE CamDev
 ~~~~~~~~~
