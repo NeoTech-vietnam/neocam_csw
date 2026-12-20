@@ -16,7 +16,9 @@ static const Rte_DiagnosticPortsType diagnostic_ports = {
     CamDiag_StreamFrame, CamDiag_GetJson
 };
 static const Rte_SupervisorPortsType supervisor_ports = {
-    CamSupv_SelectProfile, CamSupv_Photo, CamSupv_ProfileJson
+    .select_profile = CamSupv_SelectProfile, .photo = CamSupv_Photo,
+    .profile_json = CamSupv_ProfileJson, .network_json = CamSupv_NetworkJson,
+    .join_network = CamSupv_JoinNetwork, .forget_network = CamSupv_ForgetNetwork
 };
 static Neo_StatusType connect_rte(void)
 {

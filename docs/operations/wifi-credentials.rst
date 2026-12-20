@@ -1,5 +1,5 @@
-SoftAP credentials
-==================
+Wi-Fi credentials
+=================
 
 Each camera has its own SoftAP name and passphrase. Nothing in the firmware or in
 ``Conf/WifiStack`` holds them. WifiStack reads them from NVS namespace ``neo_wifi``
@@ -60,8 +60,50 @@ label. Treat that file as a secret. ``0x9000`` and ``0x6000`` are the NVS offset
 and size of the default single-app partition table; update the tool if the
 partition table changes.
 
+Home network
+------------
+
+The camera can also join your home Wi-Fi, next to its own network. A phone on
+the home network then shows the camera and keeps its Internet access. The
+requirements are in ``NEOCAM-SRS-HomeNetwork``
+(:doc:`../requirements/software-requirements-home-network`).
+
+#. Join the camera's own network and open http://192.168.4.1/.
+#. Open "Home Wi-Fi", enter the name and passphrase of your network and press
+   "Join". The phone may lose the camera's network for a few seconds while the
+   camera changes channel.
+#. Wait until the dashboard shows the network name and an address such as
+   ``http://192.168.1.57/``. If it shows "passphrase rejected" or "network
+   not found", correct the entry and press "Join" again.
+#. Move the phone back to the home network and open that address.
+
+The camera stores the network in NVS (namespace ``neo_wifi``, keys
+``sta_ssid`` and ``sta_psk``) and joins it again after every restart. Its own
+network stays on. "Forget" erases the record. Erasing the whole flash, or
+writing a factory provisioning image, also removes it.
+
+The serial log shows the home network name and the address the camera
+received, never the passphrase. For example:
+
+.. code-block:: text
+
+   I (1650) WifiIf: Home network: MyHome
+   I (4210) WifiIf: Home network joined, address 192.168.1.57
+
+The home network needs 2.4 GHz and WPA2-Personal or WPA3-Personal. While it is
+out of reach the camera tries again every 30 seconds, or every two minutes
+while a phone uses the camera's own network.
+
 Known limits
 ------------
+
+* The web interface has no sign-in. On the home network, every device on that
+  network can watch the picture and change settings, including the home
+  network itself. Join only networks whose devices you trust.
+* The home network passphrase is sent to the camera over plain HTTP. Enter it
+  while connected to the camera's own network, which is encrypted.
+* The camera has no name on the home network. Use the address the dashboard
+  shows; the router may change it.
 
 * NVS is not encrypted yet, so someone with the device and a USB cable can read
   the passphrase. Flash and NVS encryption need eFuse programming, which cannot

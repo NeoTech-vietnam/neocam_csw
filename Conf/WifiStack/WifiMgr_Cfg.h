@@ -3,6 +3,12 @@
 #include "WifiMgr_ConfigTypes.h"
 
 #define WIFI_MGR_STATE_TIMEOUT_MS 5000U
+/* Home network: a few quick attempts, then spaced ones, and spaced further while a client
+ * uses the SoftAP, because each attempt scans away from the SoftAP channel for a moment. */
+#define WIFI_MGR_STATION_FAST_RETRIES 3U
+#define WIFI_MGR_STATION_FAST_RETRY_MS 1000U
+#define WIFI_MGR_STATION_RETRY_MS 30000U
+#define WIFI_MGR_STATION_BUSY_RETRY_MS 120000U
 #ifndef NEOCAM_WIFI_CHANNEL
 #define NEOCAM_WIFI_CHANNEL 1
 #endif
@@ -31,6 +37,9 @@ _Static_assert(NEOCAM_WIFI_LOG_CREDENTIALS == 0 || NEOCAM_WIFI_LOG_CREDENTIALS =
 _Static_assert(NEOCAM_WIFI_PROVISIONING == WIFIMGR_PROVISION_GENERATE ||
                NEOCAM_WIFI_LOG_CREDENTIALS == 0,
                "Release (required) provisioning must not log the passphrase");
+_Static_assert(WIFI_MGR_STATION_FAST_RETRY_MS >= 100U && WIFI_MGR_STATION_RETRY_MS >= 5000U &&
+               WIFI_MGR_STATION_BUSY_RETRY_MS >= WIFI_MGR_STATION_RETRY_MS,
+               "Home network retries must leave the radio to the SoftAP between attempts");
 _Static_assert(sizeof(NEOCAM_WIFI_SSID_PREFIX) - 1U <= WIFIMGR_SSID_PREFIX_MAX_LENGTH,
                "SSID prefix leaves no room for the device suffix");
 
