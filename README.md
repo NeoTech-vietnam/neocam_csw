@@ -171,6 +171,7 @@ require factory-provisioned credentials. See
 ## Documentation
 
 Browse the [published NeoCam documentation](https://neotech-vietnam.github.io/neocam_csw/) and the [module documentation catalog](https://neotech-vietnam.github.io/neocam_csw/specifications/index.html).
+Why the product exists and what it must do is recorded in the [stakeholder requirements](docs/requirements/stakeholder-requirements.rst).
 With Python 3.12 or newer, run these commands from the integration root (use `python3` on Ubuntu if needed):
 
 ```text
