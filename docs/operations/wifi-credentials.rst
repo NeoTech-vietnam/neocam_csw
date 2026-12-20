@@ -1,5 +1,5 @@
-SoftAP credentials
-==================
+Wi-Fi credentials
+=================
 
 Each camera has its own SoftAP name and passphrase. Nothing in the firmware or in
 ``Conf/WifiStack`` holds them. WifiStack reads them from NVS namespace ``neo_wifi``
@@ -60,8 +60,64 @@ label. Treat that file as a secret. ``0x9000`` and ``0x6000`` are the NVS offset
 and size of the default single-app partition table; update the tool if the
 partition table changes.
 
+External network
+----------------
+
+The camera can also join a Wi-Fi network that it does not open itself, next
+to its own network. This is the external network: a router at home, or a
+phone hotspot or travel router away from home. A phone on the external
+network then shows the camera and keeps its Internet access. The
+requirements are in ``NEOCAM-SRS-ExternalNetwork``
+(:doc:`../requirements/software-requirements-external-network`).
+
+#. Join the camera's own network and open http://192.168.4.1/.
+#. Open "Wi-Fi network", enter the name and passphrase of the external network
+   and press "Join". The phone may lose the camera's network for a few seconds while the
+   camera changes channel.
+#. Wait until the dashboard shows the network name and an address such as
+   ``http://192.168.1.57/``. If it shows "passphrase rejected" or "network
+   not found", correct the entry and press "Join" again.
+#. Move the phone to the external network and open that address.
+
+The camera stores the network in NVS (namespace ``neo_wifi``, keys
+``sta_ssid`` and ``sta_psk``) and joins it again after every restart. Its own
+network stays on. "Forget" erases the record. Erasing the whole flash, or
+writing a factory provisioning image, also removes it.
+
+The camera stores one external network. In a new place, join the camera's own
+network again and enter the network of that place; it replaces the stored
+one.
+
+The serial log shows the external network name and the address the camera
+received, never the passphrase. For example:
+
+.. code-block:: text
+
+   I (1650) WifiIf: External network: Example-Network
+   I (4210) WifiIf: External network joined, address 192.168.1.57
+
+The external network needs 2.4 GHz and WPA2-Personal or WPA3-Personal. While
+it is out of reach the camera tries again every 30 seconds, or every two
+minutes while a phone uses the camera's own network.
+
 Known limits
 ------------
+
+* The web interface has no sign-in. Every device on the external network can
+  watch the picture and change settings, including the external network
+  itself. Join only networks whose devices you trust, and no shared or public
+  network.
+* The external network passphrase is sent to the camera over plain HTTP. Enter
+  it while connected to the camera's own network, which is encrypted.
+* The camera has no name on the external network. Use the address the
+  dashboard shows; the external network may change it.
+* Networks that ask for a sign-in page, as many hotels and cafés do, or that
+  keep their devices apart from each other cannot be used.
+* With a phone hotspot, most phones cannot offer the hotspot while they are
+  joined to the camera's own network. Enter the hotspot's name and passphrase
+  first, then switch the hotspot on; the camera joins within about 30
+  seconds. Read the camera's address from the hotspot's list of connected
+  devices, where the phone offers one.
 
 * NVS is not encrypted yet, so someone with the device and a USB cable can read
   the passphrase. Flash and NVS encryption need eFuse programming, which cannot

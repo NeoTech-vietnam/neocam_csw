@@ -16,9 +16,9 @@ Specification of NeoContracts
    * - Status
      - Reference for the selected NeoCam release
    * - Selected ref
-     - ``neocontracts/1.0.0@neotech/prototype``
+     - Commit ``a582e3a`` (external network change, after ``neocontracts/1.0.0@neotech/prototype``)
    * - Source commit
-     - `79de8ffd201dbb3a8f2295b8545e96e85deaa7d2 <https://github.com/NeoTech-vietnam/NeoContracts/tree/79de8ffd201dbb3a8f2295b8545e96e85deaa7d2>`__
+     - `a582e3a23090774ec78e04625a620be016b3bd0c <https://github.com/NeoTech-vietnam/NeoContracts/tree/a582e3a23090774ec78e04625a620be016b3bd0c>`__
 
 .. list-table:: Document change history
    :header-rows: 1
@@ -29,6 +29,9 @@ Specification of NeoContracts
    * - 2026-11-22
      - 1.0
      - Initial specification of the manifest-selected implementation.
+   * - 2026-12-20
+     - 1.1
+     - External network contract (``NEOCAM-SWS-NeoContracts-003``): ``Neo_NetworkTypes.h`` and the ports ``network``, ``join_network`` and ``forget_network`` in ``Neo_HttpPortsType``. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006`` and ``-00007`` in ``NEOCAM-SRS-ExternalNetwork``. Each new type, setting and port carries a ``TRACE[...]`` comment with its requirement IDs.
 
 .. contents:: Contents
    :local:
@@ -67,6 +70,7 @@ NeoContracts owns the project-level types and typed port tables shared between N
 * Consumers may read a JPEG through its frame descriptor only until the corresponding lease is released.
 * The profile count is a table bound. Preview selection excludes the photo preset.
 * The shared types use CUCEL standard types and carry no ESP-IDF handles.
+* An external network passphrase crosses a module boundary only as a call argument that is valid during the call. No shared type stores it.
 
 5 Dependencies and file structure
 ---------------------------------
@@ -83,7 +87,9 @@ NeoContracts owns the project-level types and typed port tables shared between N
 
 **Source files**
 
-`Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/79de8ffd201dbb3a8f2295b8545e96e85deaa7d2/Neo_Types.h>`__, `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/79de8ffd201dbb3a8f2295b8545e96e85deaa7d2/Neo_CameraTypes.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/79de8ffd201dbb3a8f2295b8545e96e85deaa7d2/Neo_HttpTypes.h>`__, `module.cmake <https://github.com/NeoTech-vietnam/NeoContracts/blob/79de8ffd201dbb3a8f2295b8545e96e85deaa7d2/module.cmake>`__.
+`Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_Types.h>`__, `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_CameraTypes.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_HttpTypes.h>`__, `module.cmake <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/module.cmake>`__.
+
+Added in revision 1.1: ``Neo_NetworkTypes.h``.
 
 6 Requirements traceability
 ---------------------------
@@ -98,11 +104,16 @@ NeoContracts owns the project-level types and typed port tables shared between N
    * - ``NEOCAM-SWS-NeoContracts-001``
      - Carry frame payload metadata and a release token through module boundaries.
      - :ref:`Shared frame and lease contract <sws-neocontracts-frame>`
-     - `Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/79de8ffd201dbb3a8f2295b8545e96e85deaa7d2/Neo_Types.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/79de8ffd201dbb3a8f2295b8545e96e85deaa7d2/Neo_HttpTypes.h>`__ and the ``camera_buffers`` and ``application`` host cases.
+     - `Neo_Types.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_Types.h>`__, `Neo_HttpTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_HttpTypes.h>`__ and the ``camera_buffers`` and ``application`` host cases.
    * - ``NEOCAM-SWS-NeoContracts-002``
      - Expose a common immutable view of presets.
      - :ref:`Product profile lookup <sws-neocontracts-profiles>`
      - ``GConf/CameraProfiles/Neo_Profiles.c`` and ``test/test_application.c``.
+
+   * - ``NEOCAM-SWS-NeoContracts-003``
+     - Describe the external network link without the passphrase, and give the HTTP transport typed ports for status, join and forget. Allocated from ``SRS_NeoCam_00003``, ``-00005``, ``-00006``, ``-00007``.
+     - :ref:`External network contract <sws-neocontracts-network>`
+     - ``Neo_NetworkTypes.h``, ``Neo_HttpTypes.h`` and the host cases ``TC_HttpSrv_NET_001`` to ``-009`` and ``TC_NeoCam_NET_001`` to ``-010``.
 
 7 Functional specification
 --------------------------
@@ -120,6 +131,15 @@ Product profile lookup
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Profile lookup returns a pointer to the corresponding product entry by ID or exact name for the lifetime of the firmware. Missing names, null names and out-of-range IDs return a null pointer.
+
+.. _sws-neocontracts-network:
+
+External network contract
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``Neo_NetworkStatusType`` describes the link to an external network: state, cause of the latest failed attempt, network name and IPv4 address. The camera's own access point is not part of the state, because it is available in every value. The structure has no passphrase member. The name is at most 32 bytes and the passphrase at most 63 characters, as in the Wi-Fi standard; the constants ``NEO_NETWORK_SSID_MAX_LENGTH`` and ``NEO_NETWORK_PASSWORD_MAX_LENGTH`` carry these limits.
+
+The HTTP port table has three more callbacks. ``network`` writes the status as text, like ``profile``. ``join_network`` takes the name and passphrase as NUL-terminated strings that the caller clears after the call. ``forget_network`` takes no argument.
 
 Error classification
 ~~~~~~~~~~~~~~~~~~~~
@@ -267,7 +287,7 @@ Camera and HTTP types
    * - Representation / range
      - State, requested/active profile, epoch, frame counters, timing, JPEG sizes, free memory, task stack, build/network settings and last errors.
    * - Description
-     - For the full field inventory see `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/79de8ffd201dbb3a8f2295b8545e96e85deaa7d2/Neo_CameraTypes.h>`__. Cadence is represented by ``capture_fps_x100`` and durations with a ``_us`` suffix are in microseconds.
+     - For the full field inventory see `Neo_CameraTypes.h <https://github.com/NeoTech-vietnam/NeoContracts/blob/a582e3a23090774ec78e04625a620be016b3bd0c/Neo_CameraTypes.h>`__. Cadence is represented by ``capture_fps_x100`` and durations with a ``_us`` suffix are in microseconds.
    * - Available via
      - ``Neo_CameraTypes.h``
 
@@ -282,11 +302,62 @@ Camera and HTTP types
    * - Kind
      - Function-pointer structure
    * - Representation / range
-     - ``page``, ``metrics``, ``frame``, ``stream_next``, ``photo``, ``profile``, ``select_profile``, ``release``, ``stream_opened``, ``stream_frame``.
+     - ``page``, ``metrics``, ``frame``, ``stream_next``, ``photo``, ``profile``, ``select_profile``, ``release``, ``stream_opened``, ``stream_frame``, ``network``, ``join_network``, ``forget_network``.
    * - Description
-     - Typed callbacks for content, capture, frame delivery, profile selection, lease release and stream diagnostics.
+     - Typed callbacks for content, capture, frame delivery, profile selection, lease release, stream diagnostics and external network setup.
    * - Available via
      - ``Neo_HttpTypes.h``
+
+.. list-table:: Neo_NetworkStateType
+   :header-rows: 1
+   :class: specification-fields
+
+   * - Field
+     - Value
+   * - Name
+     - ``Neo_NetworkStateType``
+   * - Kind
+     - Enumeration
+   * - Representation / range
+     - ``NEO_NETWORK_NOT_CONFIGURED`` (0), ``NEO_NETWORK_CONNECTING`` (1), ``NEO_NETWORK_CONNECTED`` (2).
+   * - Description
+     - No external network stored; joining or waiting for the next attempt; joined and holding an IPv4 address.
+   * - Available via
+     - ``Neo_NetworkTypes.h``
+
+.. list-table:: Neo_NetworkFailureType
+   :header-rows: 1
+   :class: specification-fields
+
+   * - Field
+     - Value
+   * - Name
+     - ``Neo_NetworkFailureType``
+   * - Kind
+     - Enumeration
+   * - Representation / range
+     - ``NEO_NETWORK_FAILURE_NONE`` (0), ``NEO_NETWORK_FAILURE_NOT_FOUND`` (1), ``NEO_NETWORK_FAILURE_AUTH`` (2), ``NEO_NETWORK_FAILURE_OTHER`` (3).
+   * - Description
+     - Cause of the latest failed attempt: none, no such network in range, passphrase rejected, other.
+   * - Available via
+     - ``Neo_NetworkTypes.h``
+
+.. list-table:: Neo_NetworkStatusType
+   :header-rows: 1
+   :class: specification-fields
+
+   * - Field
+     - Value
+   * - Name
+     - ``Neo_NetworkStatusType``
+   * - Kind
+     - Structure
+   * - Representation / range
+     - ``Neo_NetworkStateType state``, ``Neo_NetworkFailureType failure``, ``char ssid[33]`` NUL-terminated, ``uint8 address[4]`` IPv4 in network order.
+   * - Description
+     - External network link as shown to the user. The name is empty when not configured; the address is zero unless connected.
+   * - Available via
+     - ``Neo_NetworkTypes.h``
 
 Profile lookup services
 ~~~~~~~~~~~~~~~~~~~~~~~

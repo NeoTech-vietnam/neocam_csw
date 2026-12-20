@@ -58,6 +58,8 @@ Edit the module's C configuration, then rebuild:
 | bandwidth, two associated        |                                         |
 | stations                         |                                         |
 +----------------------------------+-----------------------------------------+
+| External network retry intervals | ``Conf/WifiStack/WifiMgr_Cfg.h``        |
++----------------------------------+-----------------------------------------+
 | HTTP port, socket timeout,       | ``Conf/HttpSrv/HttpSrv_Cfg.c``          |
 | worker stack, send deadlines and |                                         |
 | shutdown deadline                |                                         |
@@ -77,6 +79,13 @@ Use
 ---
 
 Join the camera's configured access point and open http://192.168.4.1/. Your device may report that the network has no internet access.
+
+To keep Internet access on the phone, let the camera join the Wi-Fi network
+the phone uses (the external network: a router, or a phone hotspot when away
+from home). Open "Wi-Fi network" on the dashboard, enter the network name and
+passphrase and press "Join". When the dashboard shows the camera's address,
+move the phone to the external network and open that address. See
+:doc:`wifi-credentials` for details and limits.
 
 +-----------------------+----------------------------------------------+
 | Endpoint              | Response                                     |
@@ -102,6 +111,16 @@ Join the camera's configured access point and open http://192.168.4.1/. Your dev
 +-----------------------+----------------------------------------------+
 | ``POST /api/profile`` | JSON ``{"profile":"smooth"}``; 202 means     |
 |                       | accepted, poll GET for completion            |
++-----------------------+----------------------------------------------+
+| ``GET /api/network``  | External network link: state, name, address  |
+|                       | and cause of the latest failure              |
++-----------------------+----------------------------------------------+
+| ``POST /api/network`` | JSON ``{"ssid":"…","password":"…"}`` sent as |
+|                       | ``application/json``; 202 means joining      |
+|                       | started, poll GET for the result             |
++-----------------------+----------------------------------------------+
+| ``DELETE``            | Forgets the external network                 |
+| ``/api/network``      |                                              |
 +-----------------------+----------------------------------------------+
 
 One producer acquires native JPEGs continuously, copies them into bounded PSRAM

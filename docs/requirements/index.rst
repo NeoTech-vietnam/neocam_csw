@@ -9,3 +9,4 @@ refine them; module specifications are in :doc:`../specifications/index`.
    :maxdepth: 1
 
    stakeholder-requirements
+   software-requirements-external-network
